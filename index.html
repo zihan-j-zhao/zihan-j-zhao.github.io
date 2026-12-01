@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zihan Zhao — CS PhD Student, University of Virginia</title>
+  <meta name="description" content="Personal academic website of Zihan Zhao, a Computer Science PhD student at the University of Virginia researching serving systems and agentic systems." />
+
+  <!-- University of Virginia V-Sabre favicon -->
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+
+  <!-- Typography: Newsreader (headings), Inter (body), JetBrains Mono (dates & BibTeX) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <!-- Prevent theme flicker on load -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-accent-bar" aria-hidden="true"></div>
+    <div class="container header-inner">
+      <a class="site-brand" href="#about">Zihan Zhao</a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#about" class="is-active">About</a>
+        <!-- <a href="#news">News</a> -->
+        <a href="#publications">Publications</a>
+        <a href="#work-experience">Experience</a>
+        <a href="#teaching">Teaching</a>
+      </nav>
+
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="Toggle dark mode"
+        title="Toggle color theme"
+      >
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== ABOUT & EDUCATION ==================== -->
+    <section id="about" class="hero" aria-label="About">
+      <div class="hero-top">
+        <div class="hero-content">
+          <h1 class="hero-name">Zihan Zhao</h1>
+          <p class="hero-affiliation">
+            Ph.D. Student in Computer Science
+            <span class="affiliation-sep" aria-hidden="true">&middot;</span>
+            <a href="https://engineering.virginia.edu/department/computer-science" target="_blank" rel="noopener noreferrer">University of Virginia</a>
+            <span class="affiliation-sep" aria-hidden="true">&middot;</span>
+            Charlottesville, VA
+          </p>
+
+          <div class="hero-bio">
+            <p>
+              I am a CS Ph.D. student at the University of Virginia,
+              advised by <a href="https://engineering.virginia.edu/faculty/haiying-shen" target="_blank" rel="noopener noreferrer">Prof. Haiying Shen</a>.
+              Previously, I received my B.Sc. in Computer Science and Mathematics from the
+              University of Wisconsin&ndash;Madison,
+              where I was advised by <a href="https://tyler.caraza-harter.com/" target="_blank" rel="noopener noreferrer">Prof. Tyler R. Caraza-Harter</a>.
+            </p>
+            <p>
+              I spent the 2025&ndash;2026 academic year as a research intern at Microsoft Research Asia,
+              where I worked closely with
+              <a href="https://baotonglu.github.io/" target="_blank" rel="noopener noreferrer">Baotong Lu</a>,
+              <a href="https://jingliu.xyz/" target="_blank" rel="noopener noreferrer">Jing Liu</a>,
+              and <a href="https://scholar.google.com/citations?user=3WqJWYsAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Yanqi Zhang</a>
+              on LLM serving system optimizations and agentic systems. Previously, I worked with
+              <a href="https://haoran-qiu.com/" target="_blank" rel="noopener noreferrer">Haoran Qiu</a> and
+              <a href="https://www.microsoft.com/en-us/research/people/eschouks/" target="_blank" rel="noopener noreferrer">Esha Choukse</a>
+              at Microsoft Azure Research on multimodal model serving.
+            </p>
+            <p>
+              Before Ph.D. I briefly explored cloud systems and pure math research.
+            </p>
+          </div>
+        </div>
+
+        <aside class="hero-aside" aria-label="Profile photo and links">
+          <figure class="hero-photo">
+            <img
+              src="assets/profile-web.jpg"
+              alt="Portrait of Zihan Zhao"
+              width="216"
+              height="216"
+              decoding="async"
+            />
+          </figure>
+
+          <ul class="profile-links" aria-label="Personal links">
+            <li>
+              <a class="profile-pill" href="https://scholar.google.com/citations?user=qATNzigAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 10L12 5 2 10l10 5 10-5z"></path>
+                  <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"></path>
+                </svg>
+                <span>Scholar</span>
+              </a>
+            </li>
+            <li>
+              <a class="profile-pill" href="https://github.com/zihan-j-zhao" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path>
+                </svg>
+                <span>GitHub</span>
+              </a>
+            </li>
+            <li>
+              <a class="profile-pill" href="https://www.linkedin.com/in/zihan-zhao-850297225/" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+            </li>
+            <li>
+              <a class="profile-pill" href="mailto:rxy6cc@virginia.edu" title="rxy6cc@virginia.edu">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-10 6L2 7"></path>
+                </svg>
+                <span>Email</span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="hero-education" aria-labelledby="education-heading">
+        <h2 id="education-heading" class="subsection-title">Education</h2>
+        <ul class="timeline-list timeline-compact">
+          <li class="timeline-item">
+            <div class="timeline-row">
+              <span class="timeline-org"><strong>University of Virginia</strong></span>
+              <span class="timeline-date">Sep 2024 &ndash; May 2029 (expected)</span>
+            </div>
+            <div class="timeline-row timeline-sub">
+              <span>Ph.D. in Computer Science</span>
+              <span class="timeline-location">Charlottesville, VA</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-row">
+              <span class="timeline-org"><strong>University of Wisconsin&ndash;Madison</strong></span>
+              <span class="timeline-date">Sep 2020 &ndash; May 2024</span>
+            </div>
+            <div class="timeline-row timeline-sub">
+              <span>B.Sc. in Computer Science and Mathematics</span>
+              <span class="timeline-location">Madison, WI</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== NEWS (hidden for now) ====================
+    <section id="news" class="section" aria-labelledby="news-heading">
+      <h2 id="news-heading" class="section-title">News</h2>
+      <ul class="news-list">
+        <li>
+          <time class="news-date" datetime="2026-11">Fall 2026</time>
+          <span class="news-text">
+            Our paper <a href="#pub-hotnets">Understanding Contention in GPU Scale-Up Domains</a> appeared at <strong>HotNets 2026</strong>.
+          </span>
+        </li>
+        <li>
+          <time class="news-date" datetime="2026-04">Apr 2026</time>
+          <span class="news-text">
+            Released our preprint <a href="#pub-spin">Unifying Sparse Attention with Hierarchical Memory for Scalable Long-Context LLM Serving</a> on arXiv.
+          </span>
+        </li>
+        <li>
+          <time class="news-date" datetime="2025-11">Fall 2025</time>
+          <span class="news-text">
+            Our paper <a href="#pub-modserve">ModServe</a> appeared at <strong>ACM SoCC 2025</strong> (<a href="https://github.com/Azure/ModServe" target="_blank" rel="noopener noreferrer">code</a>).
+          </span>
+        </li>
+        <li>
+          <time class="news-date" datetime="2025-05">May 2025</time>
+          <span class="news-text">
+            Joined <strong>Microsoft Research Asia</strong> in Beijing as a Research Intern working on long-context LLM serving.
+          </span>
+        </li>
+        <li>
+          <time class="news-date" datetime="2024-09">Sep 2024</time>
+          <span class="news-text">
+            Started my CS PhD at the University of Virginia and joined <strong>Microsoft Research</strong> as a Visiting Researcher.
+          </span>
+        </li>
+      </ul>
+    </section>
+    -->
+
+    <!-- ==================== PUBLICATIONS ==================== -->
+    <section id="publications" class="section" aria-labelledby="publications-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="publications-heading" class="section-title">Publications</h2>
+          <p class="section-note"><sup>*</sup> denotes equal contribution. Full list on <a href="https://scholar.google.com/citations?user=qATNzigAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
+        </div>
+
+        <div class="pub-filters" role="group" aria-label="Filter publications">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="selected" aria-pressed="false">Selected</button>
+        </div>
+      </div>
+
+      <ol class="pub-list">
+        <li class="pub-item" id="pub-spin" data-selected="true">
+          <div class="pub-title">
+            <a href="https://arxiv.org/abs/2604.26837" target="_blank" rel="noopener noreferrer">Unifying Sparse Attention with Hierarchical Memory for Scalable Long-Context LLM Serving</a>
+          </div>
+          <div class="pub-authors">
+            <strong>Zihan Zhao</strong>, Baotong Lu, Shengjie Lin, Yizou Chen, Jing Liu, Yanqi Zhang, Ziming Miao, Ming-Chang Yang, Haiying Shen, Qi Chen, Fan Yang
+          </div>
+          <div class="pub-venue">
+            <span class="venue-badge venue-badge-preprint">Preprint 2026</span>
+            <span class="venue-name">arXiv preprint arXiv:2604.26837, 2026</span>
+          </div>
+          <div class="pub-actions">
+            <a href="https://arxiv.org/pdf/2604.26837" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+              <span>PDF</span>
+            </a>
+            <button type="button" class="bib-toggle" aria-expanded="false" aria-controls="bib-spin">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3"></path><path d="M16 17h3l2-4V7h-6v6h3"></path></svg>
+              <span>BibTeX</span>
+            </button>
+          </div>
+          <div class="bibtex-box" id="bib-spin" hidden>
+            <button type="button" class="copy-btn" data-copy-target="bib-code-spin">Copy</button>
+            <pre><code id="bib-code-spin">@article{zhao2026unifying,
+  title   = {Unifying Sparse Attention with Hierarchical Memory for Scalable Long-Context LLM Serving},
+  author  = {Zhao, Zihan and Lu, Baotong and Lin, Shengjie and Chen, Yizou and Liu, Jing and Zhang, Yanqi and Miao, Ziming and Yang, Ming-Chang and Shen, Haiying and Chen, Qi and Yang, Fan},
+  journal = {arXiv preprint arXiv:2604.26837},
+  year    = {2026}
+}</code></pre>
+          </div>
+        </li>
+
+        <li class="pub-item" id="pub-hotnets" data-selected="true">
+          <div class="pub-title">
+            <a href="https://doi.org/10.1145/3847290.3859960" target="_blank" rel="noopener noreferrer">Understanding Contention in GPU Scale-Up Domains</a>
+          </div>
+          <div class="pub-authors">
+            William X. Zheng<sup>*</sup>, <strong>Zihan Zhao</strong><sup>*</sup>, Ziming Mao, Andrei Stan, Haiying Shen, Costin Raiciu, Jing Liu, Zhongjie Chen, Rishabh Iyer, Ion Stoica
+          </div>
+          <div class="pub-venue">
+            <span class="venue-badge">HotNets &rsquo;26</span>
+            <span class="venue-name">ACM Workshop on Hot Topics in Networks (HotNets), 2026</span>
+          </div>
+          <div class="pub-actions">
+            <a href="https://djapg7v42ea9q.cloudfront.net/pdf/hotnets26-final216.pdf" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+              <span>PDF</span>
+            </a>
+            <button type="button" class="bib-toggle" aria-expanded="false" aria-controls="bib-hotnets">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3"></path><path d="M16 17h3l2-4V7h-6v6h3"></path></svg>
+              <span>BibTeX</span>
+            </button>
+          </div>
+          <div class="bibtex-box" id="bib-hotnets" hidden>
+            <button type="button" class="copy-btn" data-copy-target="bib-code-hotnets">Copy</button>
+            <pre><code id="bib-code-hotnets">@inproceedings{zheng2026understanding,
+  title     = {Understanding Contention in GPU Scale-Up Domains},
+  author    = {Zheng, William X. and Zhao, Zihan and Mao, Ziming and Stan, Andrei and Shen, Haiying and Raiciu, Costin and Liu, Jing and Chen, Zhongjie and Iyer, Rishabh and Stoica, Ion},
+  booktitle = {Proceedings of the ACM Workshop on Hot Topics in Networks (HotNets)},
+  year      = {2026},
+  doi       = {10.1145/3847290.3859960}
+}</code></pre>
+          </div>
+        </li>
+
+        <li class="pub-item" id="pub-modserve" data-selected="true">
+          <div class="pub-title">
+            <a href="https://doi.org/10.1145/3772052.3772254" target="_blank" rel="noopener noreferrer">ModServe: Scalable and Resource-Efficient Large Multimodal Serving</a>
+          </div>
+          <div class="pub-authors">
+            Haoran Qiu, Anish Biswas, <strong>Zihan Zhao</strong>, Jayashree Mohan, Alind Khare, Esha Choukse, Íñigo Goiri, Zeyu Zhang, Haiying Shen, Chetan Bansal, Ramachandran Ramjee, Rodrigo Fonseca
+          </div>
+          <div class="pub-venue">
+            <span class="venue-badge">SoCC &rsquo;25</span>
+            <span class="venue-name">ACM Symposium on Cloud Computing (SoCC), 2025</span>
+          </div>
+          <div class="pub-actions">
+            <a href="https://arxiv.org/pdf/2502.00937" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+              <span>PDF</span>
+            </a>
+            <a href="https://github.com/Azure/ModServe" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              <span>Code</span>
+            </a>
+            <button type="button" class="bib-toggle" aria-expanded="false" aria-controls="bib-modserve">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3"></path><path d="M16 17h3l2-4V7h-6v6h3"></path></svg>
+              <span>BibTeX</span>
+            </button>
+          </div>
+          <div class="bibtex-box" id="bib-modserve" hidden>
+            <button type="button" class="copy-btn" data-copy-target="bib-code-modserve">Copy</button>
+            <pre><code id="bib-code-modserve">@inproceedings{qiu2025modserve,
+  title     = {ModServe: Modality- and Stage-Aware Resource Disaggregation for Scalable Multimodal Model Serving},
+  author    = {Qiu, Haoran and Biswas, Anish and Zhao, Zihan and Mohan, Jayashree and Khare, Alind and Choukse, Esha and Goiri, {\'I}{\~n}igo and Zhang, Zeyu and Shen, Haiying and Bansal, Chetan and Ramjee, Ramachandran and Fonseca, Rodrigo},
+  booktitle = {Proceedings of the ACM Symposium on Cloud Computing (SoCC)},
+  pages     = {817--830},
+  year      = {2025},
+  doi       = {10.1145/3772052.3772254}
+}</code></pre>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ==================== WORK EXPERIENCE ==================== -->
+    <section id="work-experience" class="section" aria-labelledby="work-experience-heading">
+      <h2 id="work-experience-heading" class="section-title">Experience</h2>
+
+      <ul class="timeline-list timeline-rail">
+        <li class="timeline-item">
+          <div class="timeline-row">
+            <span class="timeline-org"><strong>Microsoft Research Asia</strong>, Systems Research Group</span>
+            <span class="timeline-date">May 2025 &ndash; Aug 2026</span>
+          </div>
+          <div class="timeline-row timeline-sub">
+            <span>Research Intern</span>
+            <span class="timeline-location">Beijing, China</span>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <div class="timeline-row">
+            <span class="timeline-org"><strong>Microsoft Azure Research</strong>, Systems Research Group</span>
+            <span class="timeline-date">Sep 2024 &ndash; Mar 2025</span>
+          </div>
+          <div class="timeline-row timeline-sub">
+            <span>Visiting Researcher</span>
+            <span class="timeline-location">Redmond, WA (Remote)</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ==================== TEACHING ==================== -->
+    <section id="teaching" class="section" aria-labelledby="teaching-heading">
+      <h2 id="teaching-heading" class="section-title">Teaching</h2>
+
+      <ul class="timeline-list timeline-rail">
+        <li class="timeline-item">
+          <div class="timeline-row">
+            <span class="timeline-org"><strong>CS 537: Intro to Operating Systems</strong> &mdash; Peer Mentor</span>
+            <span class="timeline-date">Fall 2023</span>
+          </div>
+          <div class="timeline-row timeline-sub">
+            <span>University of Wisconsin&ndash;Madison</span>
+            <span class="timeline-location">Madison, WI</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Zihan Zhao &middot; Charlottesville, VA</span>
+      <span>Last updated Dec 2026</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

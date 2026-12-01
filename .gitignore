@@ -1,10 +1,7 @@
-# IDEs
-.idea/
+# Keep large original portrait & unused placeholder local-only
+assets/profile.jpg
+assets/avatar-placeholder.svg
 
-# Hugo
-resources/
-public/
-jsconfig.json
-node_modules/
-go.sum
-.hugo_build.lock
+# OS metadata
+.DS_Store
+Thumbs.db
